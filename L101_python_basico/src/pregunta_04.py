@@ -12,12 +12,16 @@
 #    raise NotImplementedError
 
 
-import pandas as pd
+import csv
+import gzip
 
 def pregunta_04():
-    df = pd.read_csv("data/data.csv.gz")
-    df["date"] = pd.to_datetime(df["date"])
-    
-    resultado = df["date"].dt.strftime("%m").value_counts().sort_index()
-    
-    return list(resultado.items())
+    conteo_por_mes = {}
+
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+        for fila in filas:
+            mes = fila[2][5:7]
+            conteo_por_mes[mes] = conteo_por_mes.get(mes, 0) + 1
+
+    return sorted(conteo_por_mes.items())
