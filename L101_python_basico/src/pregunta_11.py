@@ -13,18 +13,21 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_11():
-    df = pd.read_csv("data/data.csv.gz")
-    
     resultado = {}
 
-    for _, fila in df.iterrows():
-        letras = fila["codes"].split(",")
-        valor = fila["value"]
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
 
-        for letra in letras:
-            resultado[letra] = resultado.get(letra, 0) + valor
+        for fila in filas:
+            letras = fila[3].split(",")
+            valor = int(fila[1])
+
+            for letra in letras:
+                resultado[letra] = resultado.get(letra, 0) + valor
 
     return dict(sorted(resultado.items()))
