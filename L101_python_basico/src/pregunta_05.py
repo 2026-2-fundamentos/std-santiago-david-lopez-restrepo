@@ -12,9 +12,27 @@
 #    raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_05():
-    df = pd.read_csv("data/data.csv.gz")
-    resultado = df.groupby("letter")["value"].agg(["max", "min"]).sort_index()
-    return [(letra, fila["max"], fila["min"]) for letra, fila in resultado.iterrows()]
+    resultado = {}
+
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+
+        for fila in filas:
+            letra = fila[0]
+            valor = int(fila[1])
+
+            if letra not in resultado:
+                resultado[letra] = [valor, valor]
+            else:
+                resultado[letra][0] = max(resultado[letra][0], valor)
+                resultado[letra][1] = min(resultado[letra][1], valor)
+
+    return [
+        (letra, valores[0], valores[1])
+        for letra, valores in sorted(resultado.items())
+    ]
