@@ -12,17 +12,21 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_09():
-    df = pd.read_csv("data/data.csv.gz")
-    
     conteo = {}
 
-    for registro in df["metrics"]:
-        pares = registro.split(",")
-        for par in pares:
-            clave = par.split(":")[0]
-            conteo[clave] = conteo.get(clave, 0) + 1
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+
+        for fila in filas:
+            pares = fila[4].split(",")
+
+            for par in pares:
+                clave = par.split(":")[0]
+                conteo[clave] = conteo.get(clave, 0) + 1
 
     return dict(sorted(conteo.items()))
