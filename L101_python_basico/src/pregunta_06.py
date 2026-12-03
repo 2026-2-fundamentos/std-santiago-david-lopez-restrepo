@@ -16,21 +16,30 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_06():
-    df = pd.read_csv("data/data.csv.gz")
-    
-    metricas = []
+    resultado = {}
 
-    for registro in df["metrics"]:
-        pares = registro.split(",")
-        for par in pares:
-            clave, valor = par.split(":")
-            metricas.append((clave, int(valor)))
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
 
-    datos = pd.DataFrame(metricas, columns=["clave", "valor"])
-    
-    resultado = datos.groupby("clave")["valor"].agg(["min", "max"]).sort_index()
-    
-    return [(clave, fila["min"], fila["max"]) for clave, fila in resultado.iterrows()]
+        for fila in filas:
+            pares = fila[4].split(",")
+
+            for par in pares:
+                clave, valor = par.split(":")
+                valor = int(valor)
+
+                if clave not in resultado:
+                    resultado[clave] = [valor, valor]
+                else:
+                    resultado[clave][0] = min(resultado[clave][0], valor)
+                    resultado[clave][1] = max(resultado[clave][1], valor)
+
+    return [
+        (clave, valores[0], valores[1])
+        for clave, valores in sorted(resultado.items())
+    ]
