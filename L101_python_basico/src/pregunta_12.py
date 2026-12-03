@@ -12,19 +12,22 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_12():
-    df = pd.read_csv("data/data.csv.gz")
-
     resultado = {}
 
-    for _, fila in df.iterrows():
-        letra = fila["letter"]
-        pares = fila["metrics"].split(",")
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
 
-        for par in pares:
-            clave, valor = par.split(":")
-            resultado[letra] = resultado.get(letra, 0) + int(valor)
+        for fila in filas:
+            letra = fila[0]
+            pares = fila[4].split(",")
+
+            for par in pares:
+                clave, valor = par.split(":")
+                resultado[letra] = resultado.get(letra, 0) + int(valor)
 
     return dict(sorted(resultado.items()))
