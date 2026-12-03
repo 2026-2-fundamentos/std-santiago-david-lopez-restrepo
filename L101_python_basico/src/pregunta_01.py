@@ -1,10 +1,3 @@
-
-import pandas as pd
-
-def pregunta_01():
-    df = pd.read_csv("data/data.csv.gz")
-    return int(df["value"].sum())
-
 #def pregunta_01():
 #   """
 #    Calcule la suma de los valores de la segunda columna (value) del
@@ -16,3 +9,12 @@ def pregunta_01():
 #    """
 #
 #    raise NotImplementedError
+
+
+import csv
+import gzip
+
+def pregunta_01():
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+        return sum(int(fila[1]) for fila in filas)
