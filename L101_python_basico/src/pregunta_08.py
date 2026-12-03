@@ -12,11 +12,26 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_08():
-    df = pd.read_csv("data/data.csv.gz")
-    
-    resultado = df.groupby("value")["letter"].apply(lambda letras: sorted(set(letras)))
-    
-    return list(resultado.items())
+    resultado = {}
+
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+
+        for fila in filas:
+            valor = int(fila[1])
+            letra = fila[0]
+
+            if valor not in resultado:
+                resultado[valor] = set()
+
+            resultado[valor].add(letra)
+
+    return [
+        (valor, sorted(letras))
+        for valor, letras in sorted(resultado.items())
+    ]
