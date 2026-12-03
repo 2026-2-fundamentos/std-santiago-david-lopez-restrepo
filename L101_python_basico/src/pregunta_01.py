@@ -1,11 +1,18 @@
+
+import pandas as pd
+
 def pregunta_01():
-    """
-    Calcule la suma de los valores de la segunda columna (`value`) del
-    archivo `data/data.csv.gz` y retorne el resultado como un número entero.
+    df = pd.read_csv("data/data.csv.gz")
+    return int(df["value"].sum())
 
-    Ejemplo del formato de la respuesta:
+#def pregunta_01():
+#   """
+#    Calcule la suma de los valores de la segunda columna (value) del
+#    archivo data/data.csv.gz y retorne el resultado como un número entero.
+#
+#    Ejemplo del formato de la respuesta:
 
-        214
-    """
-
-    raise NotImplementedError
+#        214
+#    """
+#
+#    raise NotImplementedError
