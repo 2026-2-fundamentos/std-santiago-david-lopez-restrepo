@@ -14,18 +14,21 @@
 #     raise NotImplementedError
 
 
-import pandas as pd
+
+import csv
+import gzip
 
 def pregunta_10():
-    df = pd.read_csv("data/data.csv.gz")
-    
     resultado = []
 
-    for _, fila in df.iterrows():
-        letra = fila["letter"]
-        cantidad_codes = len(fila["codes"].split(","))
-        cantidad_metrics = len(fila["metrics"].split(","))
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
 
-        resultado.append((letra, cantidad_codes, cantidad_metrics))
+        for fila in filas:
+            letra = fila[0]
+            cantidad_codes = len(fila[3].split(","))
+            cantidad_metrics = len(fila[4].split(","))
+
+            resultado.append((letra, cantidad_codes, cantidad_metrics))
 
     return resultado
