@@ -1,12 +1,28 @@
+# def pregunta_09():
+#     """
+#     Cuente cuántas veces aparece cada clave en la quinta columna (`metrics`)
+#     de todo el archivo. Retorne un diccionario `{clave: cantidad}` con las
+#     claves en orden alfabético.
+
+#     Ejemplo del formato de la respuesta:
+
+#         {"aaa": 13, "bbb": 16, "ccc": 23, ...}
+#     """
+
+#     raise NotImplementedError
+
+
+import pandas as pd
+
 def pregunta_09():
-    """
-    Cuente cuántas veces aparece cada clave en la quinta columna (`metrics`)
-    de todo el archivo. Retorne un diccionario `{clave: cantidad}` con las
-    claves en orden alfabético.
+    df = pd.read_csv("data/data.csv.gz")
+    
+    conteo = {}
 
-    Ejemplo del formato de la respuesta:
+    for registro in df["metrics"]:
+        pares = registro.split(",")
+        for par in pares:
+            clave = par.split(":")[0]
+            conteo[clave] = conteo.get(clave, 0) + 1
 
-        {"aaa": 13, "bbb": 16, "ccc": 23, ...}
-    """
-
-    raise NotImplementedError
+    return dict(sorted(conteo.items()))
