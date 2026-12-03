@@ -12,8 +12,18 @@
 #    raise NotImplementedError
 #
 
-import pandas as pd
+
+import csv
+import gzip
+
 def pregunta_02():
-    df = pd.read_csv("data/data.csv.gz")
-    conteo = df["letter"].value_counts().sort_index()
-    return list(conteo.items())
+    conteo = {}
+
+    with gzip.open("data/data.csv.gz", "rt", newline="") as archivo:
+        filas = csv.reader(archivo, delimiter="\t")
+
+        for fila in filas:
+            letra = fila[0]
+            conteo[letra] = conteo.get(letra, 0) + 1
+
+    return sorted(conteo.items())
